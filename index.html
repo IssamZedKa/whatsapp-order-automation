@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Order Automation — E-commerce Orders to WhatsApp | Issam</title>
+<meta name="description" content="AI automation demo by Issam: turn store orders into ready WhatsApp messages for Casablanca boutiques and e-commerce stores.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a120f;color:#fff}.wrap{max-width:1000px;margin:auto;padding:28px 18px}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0}.green{color:#00dc82}.card{background:#111a16;border:1px solid #234;border-radius:20px;padding:22px;margin:18px 0}label{display:block;margin:14px 0 6px;color:#bcd}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #c9a227;background:#0e1512;color:#fff;font-size:1rem}button,.btn{background:#00c86e;color:#04150c;border:0;padding:16px 28px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:18px;display:inline-block;text-decoration:none}pre{white-space:pre-wrap;background:#0e1512;border:1px solid #234;border-radius:14px;padding:16px;line-height:1.6}a{color:#00dc82}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.row{grid-template-columns:1fr}}</style></head>
+<body><div class="wrap">
+<p class="green"><b>AI AUTOMATION DEMO</b></p>
+<h1>WhatsApp Order <span class="green">Automation</span></h1>
+<p>Built by <b>Issam</b> — e-commerce & AI automation specialist. Turn any store order into a ready WhatsApp message: customer, product, quantity, city, address and total — automatic, no typing mistakes.</p>
+<div class="card">
+<div class="row"><div><label>Customer name</label><input id="cust" value="Sara"></div><div><label>City</label><input id="city" value="Casablanca"></div></div>
+<div class="row"><div><label>Product</label><input id="prod" value="Gold Necklace 21K"></div><div><label>Quantity</label><input id="qty" type="number" value="1" min="1"></div></div>
+<div class="row"><div><label>Price (MAD)</label><input id="price" type="number" value="149"></div><div><label>Delivery (MAD)</label><input id="del" type="number" value="30"></div></div>
+<label>Address</label><input id="addr" value="Maarif, Casablanca">
+<label>Store WhatsApp number (with country code)</label><input id="wa" value="212600000000">
+<button onclick="gen()">Generate order ✨</button>
+</div>
+<div class="card"><h2>WhatsApp message</h2><pre id="out"></pre>
+<a class="btn" id="walink" target="_blank" rel="noopener">Send on WhatsApp →</a>
+<button onclick="navigator.clipboard.writeText(out.textContent);this.textContent='Copied ✓'">Copy message</button></div>
+<p><a href="https://issamzedka.github.io/issam-services/">← Issam portfolio</a> · <a href="https://www.fiverr.com/issam_zedka">Work with me on Fiverr</a></p>
+</div><script>
+function gen(){if(navigator.vibrate)navigator.vibrate(30);
+const c=cust.value,ci=city.value,p=prod.value,q=+qty.value,pr=+price.value,d=+del.value,a=addr.value,total=q*pr+d;
+const msg=`🛍️ New Order — طلب جديد\n\nName: ${c}\nProduct: ${p}\nQuantity: ${q}\nPrice: ${pr} MAD\nDelivery: ${d} MAD\nTotal: ${total} MAD (Cash on delivery)\nCity: ${ci}\nAddress: ${a}\n\nPlease confirm my order ✓\nالمرجو تأكيد الطلب ✓`;
+out.textContent=msg;
+walink.href='https://wa.me/'+wa.value.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(msg);}
+gen();
+</script></body></html>
