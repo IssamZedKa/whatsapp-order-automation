@@ -1,8 +1,22 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WhatsApp Order Automation — E-commerce Orders to WhatsApp | Issam</title><meta property="og:type" content="website"><meta property="og:title" content="WhatsApp Order Automation — E-commerce Orders to WhatsApp | Issam"><meta property="og:description" content="Turn store orders into ready WhatsApp messages for boutiques and e-commerce stores."><meta property="og:image" content="https://issamzedka.github.io/whatsapp-order-automation/cover.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://issamzedka.github.io/whatsapp-order-automation/cover.jpg">
+<title>WhatsApp Order Automation — E-commerce Orders to WhatsApp | Issam</title>
 <meta name="description" content="AI automation demo by Issam: turn store orders into ready WhatsApp messages for Casablanca boutiques and e-commerce stores.">
-<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a120f;color:#fff}.wrap{max-width:1000px;margin:auto;padding:28px 18px}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0}.green{color:#00dc82}.card{background:#111a16;border:1px solid #234;border-radius:20px;padding:22px;margin:18px 0}label{display:block;margin:14px 0 6px;color:#bcd}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #c9a227;background:#0e1512;color:#fff;font-size:1rem}button,.btn{background:#00c86e;color:#04150c;border:0;padding:16px 28px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:18px;display:inline-block;text-decoration:none}pre{white-space:pre-wrap;background:#0e1512;border:1px solid #234;border-radius:14px;padding:16px;line-height:1.6}a{color:#00dc82}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.row{grid-template-columns:1fr}}</style></head>
-<body><div class="wrap">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#0a120f;color:#fff}.wrap{max-width:1000px;margin:auto;padding:28px 18px}h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0}.green{color:#00dc82}.card{background:#111a16;border:1px solid #234;border-radius:20px;padding:22px;margin:18px 0}label{display:block;margin:14px 0 6px;color:#bcd}input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #c9a227;background:#0e1512;color:#fff;font-size:1rem}button,.btn{background:#00c86e;color:#04150c;border:0;padding:16px 28px;border-radius:999px;font-weight:900;cursor:pointer;margin-top:18px;display:inline-block;text-decoration:none}pre{white-space:pre-wrap;background:#0e1512;border:1px solid #234;border-radius:14px;padding:16px;line-height:1.6}a{color:#00dc82}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.row{grid-template-columns:1fr}}*{box-sizing:border-box}html,body{overflow-x:hidden}input,select,textarea{max-width:100%;width:100%}
+/* i18n */
+.langbar{display:flex;justify-content:flex-end;flex-wrap:wrap;max-width:100%;margin-bottom:10px}
+.lang{display:inline-flex;flex-wrap:wrap;justify-content:center;max-width:100%;gap:2px;border:1px solid #234;border-radius:999px;padding:3px;background:rgba(10,18,15,.92)}
+.lang button{appearance:none;border:0;background:transparent;color:#bcd;font:inherit;font-weight:800;font-size:.9rem;padding:7px 12px;margin:0;white-space:nowrap;border-radius:999px;cursor:pointer;line-height:1.2}
+.lang button:hover{color:#00dc82}
+.lang button[aria-pressed="true"]{background:#00c86e;color:#04150c}
+.lang button:focus-visible{outline:2px solid #f4c95d;outline-offset:2px}
+pre{unicode-bidi:plaintext}
+[dir="rtl"] body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+[dir="rtl"] label,[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea,[dir="rtl"] pre{text-align:start}
+[dir="rtl"] input[type="number"],[dir="rtl"] #wa{direction:ltr;text-align:left}
+
+@media(max-width:540px){.langbar{justify-content:center}.lang button{padding:6px 8px;font-size:.85rem}}
+</style></head>
+<body><div class="wrap"><div class="langbar"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true" aria-label="English" title="English"><span aria-hidden="true">🇬🇧</span> English</button><button type="button" data-lang="fr" aria-pressed="false" aria-label="Français" title="Français"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-lang="ar" aria-pressed="false" aria-label="العربية" title="العربية"><span aria-hidden="true">🇸🇦</span> العربية</button></div></div>
 <p class="green"><b>AI AUTOMATION DEMO</b></p>
 <h1>WhatsApp Order <span class="green">Automation</span></h1>
 <p>Built by <b>Issam</b> — e-commerce & AI automation specialist. Turn any store order into a ready WhatsApp message: customer, product, quantity, city, address and total — automatic, no typing mistakes.</p>
@@ -16,13 +30,76 @@
 </div>
 <div class="card"><h2>WhatsApp message</h2><pre id="out"></pre>
 <a class="btn" id="walink" target="_blank" rel="noopener">Send on WhatsApp →</a>
-<button onclick="navigator.clipboard.writeText(out.textContent);this.textContent='Copied ✓'">Copy message</button></div>
+<button onclick="navigator.clipboard.writeText(out.textContent);this.textContent=(window.__zedkaCopied||'Copied ✓')">Copy message</button></div>
 <p><a href="https://issamzedka.github.io/issam-services/">← Issam portfolio</a> · <a href="https://www.fiverr.com/issam_zedka">Work with me on Fiverr</a></p>
 </div><script>
 function gen(){if(navigator.vibrate)navigator.vibrate(30);
 const c=cust.value,ci=city.value,p=prod.value,q=+qty.value,pr=+price.value,d=+del.value,a=addr.value,total=q*pr+d;
-const msg=`🛍️ New Order — طلب جديد\n\nName: ${c}\nProduct: ${p}\nQuantity: ${q}\nPrice: ${pr} MAD\nDelivery: ${d} MAD\nTotal: ${total} MAD (Cash on delivery)\nCity: ${ci}\nAddress: ${a}\n\nPlease confirm my order ✓\nالمرجو تأكيد الطلب ✓`;
+const lang=window.__zedkaLang||'en';
+let msg;
+if(lang==='fr'){msg=`🛍️ Nouvelle commande — طلب جديد\n\nNom : ${c}\nProduit : ${p}\nQuantité : ${q}\nPrix : ${pr} MAD\nLivraison : ${d} MAD\nTotal : ${total} MAD (Paiement à la livraison)\nVille : ${ci}\nAdresse : ${a}\n\nMerci de confirmer ma commande ✓\nالمرجو تأكيد الطلب ✓`;}
+else if(lang==='ar'){msg=`🛍️ طلب جديد\n\nالاسم: ${c}\nالمنتج: ${p}\nالكمية: ${q}\nالسعر: ${pr} MAD\nالتوصيل: ${d} MAD\nالمجموع: ${total} MAD (الدفع عند الاستلام)\nالمدينة: ${ci}\nالعنوان: ${a}\n\nالمرجو تأكيد الطلب ✓`;}
+else{msg=`🛍️ New Order — طلب جديد\n\nName: ${c}\nProduct: ${p}\nQuantity: ${q}\nPrice: ${pr} MAD\nDelivery: ${d} MAD\nTotal: ${total} MAD (Cash on delivery)\nCity: ${ci}\nAddress: ${a}\n\nPlease confirm my order ✓\nالمرجو تأكيد الطلب ✓`;}
 out.textContent=msg;
 walink.href='https://wa.me/'+wa.value.replace(/[^0-9]/g,'')+'?text='+encodeURIComponent(msg);}
 gen();
-</script></body></html>
+</script>
+<script>
+(function(){
+var I18N={"fr": {"← Issam portfolio": "← Portfolio d'Issam", "Work with me on Fiverr": "Travailler avec moi sur Fiverr", "AI AUTOMATION DEMO": "DÉMO D'AUTOMATISATION IA", "WhatsApp Order": "Commandes WhatsApp", "Automation": "automatisées", "Built by": "Créé par", "— e-commerce & AI automation specialist. Turn any store order into a ready WhatsApp message: customer, product, quantity, city, address and total — automatic, no typing mistakes.": "— spécialiste e-commerce et automatisation IA. Transformez chaque commande en message WhatsApp prêt à envoyer : client, produit, quantité, ville, adresse et total — automatiquement, sans erreurs de saisie.", "Customer name": "Nom du client", "City": "Ville", "Product": "Produit", "Quantity": "Quantité", "Price (MAD)": "Prix (MAD)", "Delivery (MAD)": "Livraison (MAD)", "Address": "Adresse", "Store WhatsApp number (with country code)": "Numéro WhatsApp de la boutique (avec indicatif du pays)", "Generate order ✨": "Générer la commande ✨", "WhatsApp message": "Message WhatsApp", "Send on WhatsApp →": "Envoyer sur WhatsApp →", "Copy message": "Copier le message"}, "ar": {"← Issam portfolio": "→ محفظة أعمال Issam", "Work with me on Fiverr": "العمل معي على Fiverr", "AI AUTOMATION DEMO": "عرض توضيحي للأنظمة ذكية بالذكاء الاصطناعي", "WhatsApp Order": "التشغيل التلقائي طلبات", "Automation": "WhatsApp", "Built by": "من إعداد", "— e-commerce & AI automation specialist. Turn any store order into a ready WhatsApp message: customer, product, quantity, city, address and total — automatic, no typing mistakes.": "— متخصص في التجارة الإلكترونية والأنظمة ذكية بالذكاء الاصطناعي. حوّل أي طلب في متجرك إلى رسالة WhatsApp جاهزة للإرسال: العميل والمنتج والكمية والمدينة والعنوان والمجموع — تلقائيًا ودون أخطاء في الكتابة.", "Customer name": "اسم العميل", "City": "المدينة", "Product": "المنتج", "Quantity": "الكمية", "Price (MAD)": "السعر (MAD)", "Delivery (MAD)": "التوصيل (MAD)", "Address": "العنوان", "Store WhatsApp number (with country code)": "رقم WhatsApp الخاص بالمتجر (مع رمز الدولة)", "Generate order ✨": "إنشاء الطلب ✨", "WhatsApp message": "رسالة WhatsApp", "Send on WhatsApp →": "الإرسال عبر WhatsApp ←", "Copy message": "نسخ الرسالة"}};
+var META={"en": {"title": "WhatsApp Order Automation — E-commerce Orders to WhatsApp | Issam", "desc": "AI automation demo by Issam: turn store orders into ready WhatsApp messages for Casablanca boutiques and e-commerce stores.", "langLabel": "Language", "copied": "Copied ✓"}, "fr": {"title": "Automatisation des commandes WhatsApp — Commandes e-commerce vers WhatsApp | Issam", "desc": "Démo d'automatisation IA par Issam : transformez les commandes de votre boutique en messages WhatsApp prêts à envoyer, pour les boutiques de Casablanca et les stores e-commerce.", "langLabel": "Langue", "copied": "Copié ✓"}, "ar": {"title": "التشغيل التلقائي طلبات WhatsApp — طلبات التجارة الإلكترونية عبر WhatsApp | Issam", "desc": "عرض للأنظمة ذكية بالذكاء الاصطناعي من إعداد Issam: حوّل طلبات متجرك إلى رسائل WhatsApp جاهزة للإرسال، لبوتيكات الدار البيضاء ومتاجر التجارة الإلكترونية.", "langLabel": "اللغة", "copied": "تم النسخ ✓"}};
+var nodes=[];
+var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  if(!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+  var p=n.parentElement;
+  if(!p||p.closest('script,style,.lang,#out,textarea'))return NodeFilter.FILTER_REJECT;
+  return NodeFilter.FILTER_ACCEPT;}});
+while(walker.nextNode()){var n=walker.currentNode;nodes.push({n:n,orig:n.nodeValue,key:n.nodeValue.trim().replace(/\s+/g,' ')});}
+var attrs=[];
+[].slice.call(document.querySelectorAll('[placeholder],[aria-label],[title]')).forEach(function(el){
+  if(el.closest('.lang'))return;
+  ['placeholder','aria-label','title'].forEach(function(a){
+    if(el.hasAttribute(a))attrs.push({el:el,a:a,orig:el.getAttribute(a),key:el.getAttribute(a).trim().replace(/\s+/g,' ')});
+  });
+});
+var copyBtns=[].slice.call(document.querySelectorAll('button')).filter(function(b){
+  return (b.getAttribute('onclick')||'').indexOf('clipboard')>=0;});
+copyBtns.forEach(function(b){b.dataset.copyLabel=b.textContent.trim();});
+var btns=[].slice.call(document.querySelectorAll('.lang button[data-lang]'));
+function setLang(l){
+  if(['en','fr','ar'].indexOf(l)<0)l='en';
+  window.__zedkaLang=l;
+  document.documentElement.lang=l;
+  document.documentElement.dir=(l==='ar')?'rtl':'ltr';
+  var dict=I18N[l]||{};
+  nodes.forEach(function(it){
+    if(l==='en'||!Object.prototype.hasOwnProperty.call(dict,it.key)){it.n.nodeValue=it.orig;}
+    else{var lead=it.orig.match(/^\s*/)[0],tail=it.orig.match(/\s*$/)[0];it.n.nodeValue=lead+dict[it.key]+tail;}
+  });
+  attrs.forEach(function(it){
+    if(l==='en'||!Object.prototype.hasOwnProperty.call(dict,it.key)){it.el.setAttribute(it.a,it.orig);}
+    else{it.el.setAttribute(it.a,dict[it.key]);}
+  });
+  var m=META[l];
+  document.title=m.title;
+  var md=document.querySelector('meta[name="description"]');if(md)md.setAttribute('content',m.desc);
+  var sw=document.querySelector('.lang');if(sw)sw.setAttribute('aria-label',m.langLabel);
+  window.__zedkaCopied=m.copied;
+  var copiedSet=Object.keys(META).map(function(k){return META[k].copied;});
+  copyBtns.forEach(function(b){
+    if(copiedSet.indexOf(b.textContent.trim())>=0){
+      var lbl=b.dataset.copyLabel;
+      b.textContent=(l!=='en'&&Object.prototype.hasOwnProperty.call(dict,lbl))?dict[lbl]:lbl;
+    }
+  });
+  btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===l?'true':'false');});
+  try{localStorage.setItem('zedkaLang',l);}catch(e){}
+  if(typeof gen==='function'){try{gen();}catch(e){}}
+}
+btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);});});
+var start='en';
+try{var q=new URLSearchParams(location.search).get('lang');start=q||localStorage.getItem('zedkaLang')||'en';}catch(e){}
+setLang(start);
+})();
+</script>
+</body></html>
